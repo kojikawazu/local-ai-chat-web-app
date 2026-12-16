@@ -1,6 +1,6 @@
 # タスク一覧
 
-> 最終更新: 2026-11-05
+> 最終更新: 2026-12-17
 >
 > フェーズ番号は **ID（追加順）** であり、実装の優先順位ではありません。未着手フェーズ（12 以降）の **実装順は [10-roadmap.md](./10-roadmap.md) を正準** とします。
 
@@ -1402,3 +1402,13 @@ Ollama がストリームの途中で返すエラーを読まず、応答が空�
 - [x] UT（`ollama-stream-error.test.ts` 4 件）・IT（`chat-agent-stream-error.test.ts` 9 件）
 - [x] E2E（`chat-streaming.spec.ts`・`regenerate.spec.ts` に 1 件ずつ足した。2 ファイル 13 件が通過）
 - [x] ドキュメント（`docs/03`・`07`・`09`・`docs/models/qwen3.8-27b.md`・`docs/lessons-learned.md`、`CLAUDE.md`、`.claude/rules/api.md`）
+
+## フェーズ72: Dependabot の警告 23 件の解消（#257）
+
+Dependabot の警告 23 件（critical 1・high 4・medium 17・low 1）を 1 本の PR にまとめて解消する。Dependabot の PR（#253〜#256）は lockfile から `overrides` の記録が消えていて CI が落ち、`image-size` も脆弱な版に戻るため使わない。 — #257（2026-12-17 着手）
+
+- [x] `next`・`eslint-config-next` 16.4.5、`mermaid` `^12.4.1`（`katex` が 0.18.10 になる）
+- [x] lockfile の中で `vite` 8.3.8・`cross-spawn` 7.1.2・`dompurify` 3.5.1・`typescript-eslint` 8.75.0（公開から 7 日以上の版だけ）
+- [x] `pnpm.overrides` に `effect`・`minimatch` を足す（親が修正された版を求めないため）
+- [x] 確認（lint・format:check・typecheck・UT・`pnpm build`。IT・E2E は CI）
+- [x] ドキュメント（`docs/02`・`04`・`06`・`07`・`11`）

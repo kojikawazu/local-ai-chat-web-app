@@ -1,6 +1,6 @@
 # アーキテクチャ設計書
 
-> 最終更新: 2026-11-04
+> 最終更新: 2026-12-17
 
 ## 目次
 
@@ -777,6 +777,8 @@ model KnowledgeChunk {
 ## 環境変数
 
 `front/.env.local` に設定する。アプリ（Next.js）に加え、Prisma の CLI（`pnpm prisma migrate dev` 等）も `front/prisma.config.ts` で `.env.local` を読む（無い値だけ `.env` から足す。CI・IT が渡す環境変数の値は上書きしない。#229）。
+
+Prisma の CLI が使う `effect` は、`front/package.json` の `pnpm.overrides` で 3.22.1 より古い版を `^3.22.1` に上げている（#257）。`@prisma/config` 7.10.1 が `effect` を 3.20.0 ちょうどで求め、その版に high の警告（GHSA-7589-6fvf-x4pw）があるため。`@prisma/config` が 3.22.1 以上を求める版に上げたら、この上書きを外す。
 
 | 変数名 | 説明 | デフォルト値 |
 |--------|------|-------------|
