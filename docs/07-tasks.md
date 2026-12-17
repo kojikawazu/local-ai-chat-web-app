@@ -1412,3 +1412,13 @@ Dependabot の警告 23 件（critical 1・high 4・medium 17・low 1）を 1 �
 - [x] `pnpm.overrides` に `effect`・`minimatch` を足す（親が修正された版を求めないため）
 - [x] 確認（lint・format:check・typecheck・UT・`pnpm build`。IT・E2E は CI）
 - [x] ドキュメント（`docs/02`・`04`・`06`・`07`・`11`）
+
+## フェーズ73: Dependabot の警告 3 件（glob・semver）の解消（#259）
+
+#258 のマージ後に出た Dependabot の警告 3 件（medium。glob 1・semver 2）を解消する。Dependabot の自動の更新は 2 件とも失敗した。 — #259（2026-12-17 着手）
+
+- [x] lockfile の中で `semver` 6.3.2・7.8.6（親の求める範囲の中で上がるため `overrides` は使わない）
+- [x] `pnpm.overrides` で `glob` を 14 系に上げる（archiver-utils 5.0.2 が `^10.0.0` を求め、10 系に直った版が無いため。使うのは 14 系にもある `glob.sync` だけ）
+- [x] `minimatch` の上書きを外す（glob 14 が `^11.0.8` を求め、外す条件を満たしたため）
+- [x] 確認（lint・format:check・typecheck・UT・`pnpm build`。IT・E2E は CI）
+- [x] ドキュメント（`docs/06`・`07`）
