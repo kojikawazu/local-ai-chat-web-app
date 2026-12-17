@@ -1,6 +1,6 @@
 # 開発ルール
 
-> 最終更新: 2026-11-05
+> 最終更新: 2026-12-17
 
 ## 目次
 
@@ -155,6 +155,9 @@ front/tests/
 
 - パッケージマネージャー: **pnpm**
 - **推移的な依存の脆弱性**: 親のパッケージが修正された版を求めるまで待てないときは、`front/package.json` の `pnpm.overrides` で、脆弱な範囲だけを修正された版に上げる（例: `"image-size@<2.0.3": "^2.0.4"`。#231）。`package.json` にはコメントを書けないため、理由と外す条件を、その依存を使う機能の設計書に残す。上げた版で、その依存を使う機能のテストを通す
+  - **先に lockfile だけで上がるかを確かめる**（`pnpm update --no-save --depth Infinity <名前>`）。親の求める範囲に修正された版が入っていれば `overrides` は要らない。vite のような peer 依存は `pnpm update` で動かないため、`pnpm add -D vite@<版>` の後に `pnpm remove vite` で lockfile の版だけを上げる（#257）
+  - **公開から 7 日未満の版は採らない**（`.github/dependabot.yml` の `cooldown` と同じ）。手で更新するときは pnpm に `--config.minimum-release-age=10080`（分）を付ける
+  - **Dependabot の npm の PR は、lockfile から `overrides` の記録が消えていないかを見る。** 消えていると CI の `--frozen-lockfile` が `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH` で落ち、上書きしていた依存も脆弱な版に戻る。その PR はマージせず、手元で lockfile を作り直した PR にまとめる（#257）
 - フレームワーク: **Next.js App Router**
 - 言語: **TypeScript**（strict mode）
 - スタイリング: **TailwindCSS**

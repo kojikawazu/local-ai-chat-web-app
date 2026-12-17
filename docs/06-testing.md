@@ -1,6 +1,6 @@
 # テスト要件書
 
-> 最終更新: 2026-11-04
+> 最終更新: 2026-12-17
 
 ## 目次
 
@@ -68,6 +68,7 @@
 | モック | 真の外部3rd-party（Ollama/Web）のみ手製fetchスタブ（`helpers/ollama-stub.ts`）。DB系はスタブ無し |
 | エラー契約 | Ollamaダウン→502・バリデーション→400 等を IT で決定的に検証（E2E の障害注入から移譲） |
 | 前提 | 生成クライアント（`src/generated/prisma/`）は gitignore のため `pnpm prisma generate` が必要。Docker が必要。CI の `integration-test` ジョブは Node 22（testcontainers が使う undici の `markAsUncloneable` は undici 6 系＝Node 22+ で追加された API のため）。ブラウザのツールの IT（#149）は実際の Chromium を使うため `pnpm exec playwright install chromium` が必要（CI も入れる） |
+| 依存の上書き | Testcontainers の依存（`archiver` → `archiver-utils` → `glob` 10）が求める `minimatch` 9 に警告（GHSA-g3hv-75wg-m249・GHSA-c859-jr93-m5j4）があるため、`pnpm.overrides` で 7.0.0 以上 11.0.8 未満を `^11.0.8` に上げている（#257）。`pnpm why minimatch` で、この範囲の版を求める依存が無くなったら外す |
 
 UT・IT・E2E とも **正常系・準正常系・異常系の3分類**で記述する。
 
